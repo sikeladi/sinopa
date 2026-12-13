@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b4da2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SINOPA" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=18Q7vtFZS51rDGTmin_aDsha3_vt55fo0&sz=w400" />
+  <title>SINOPA - PT. Sawit Kurniawan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    html, body { width: 100%; height: 100dvh; overflow: hidden; background: #8bc6ff; }
+    iframe#appFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    #installBanner {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    #installBanner.show { display: flex; }
+    .ib-card {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
+    }
+    .ib-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      overflow: hidden;
+      border: 3px solid #dbeafe;
+    }
+    .ib-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .ib-title { font-size: 18px; font-weight: 800; color: #0b4da2; margin-bottom: 6px; }
+    .ib-desc { font-size: 13px; color: #334155; line-height: 1.45; margin-bottom: 16px; }
+    .ib-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ib-btn {
+      height: 40px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .ib-btn-yes { background: linear-gradient(180deg, #1d4ed8 0%, #0b34c9 100%); color: #ffffff; }
+    .ib-btn-no { background: #e2e8f0; color: #334155; }
+  </style>
+</head>
+<body>
+  <!-- GANTI URL DI BAWAH DENGAN URL WEB APP APPS SCRIPT ASLI (https://script.google.com/macros/s/.../exec) -->
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbz-Dk9_8xgscDdkFU0zSJiiNsQrGX1VeYO1AQZawMb3jylPrXmq7jJSJOlztIhOhCgsPg/exec" allow="camera; microphone; geolocation"></iframe>
+
+  <!-- NOTIFIKASI INSTALL KHUSUS ANDROID -->
+  <div id="installBanner">
+    <div class="ib-card">
+      <div class="ib-logo"><img src="https://drive.google.com/thumbnail?id=18Q7vtFZS51rDGTmin_aDsha3_vt55fo0&sz=w400" alt="SINOPA" /></div>
+      <div class="ib-title">Install Aplikasi SINOPA?</div>
+      <div class="ib-desc">Tambahkan ikon <strong>SINOPA</strong> ke layar utama HP Android Anda agar bisa dibuka langsung tanpa mencari link lagi.</div>
+      <div class="ib-actions">
+        <button id="btnInstallNo" class="ib-btn ib-btn-no" type="button">Nanti</button>
+        <button id="btnInstallYes" class="ib-btn ib-btn-yes" type="button">Ya, Install</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+
+    var deferredPrompt = null;
+    var isAndroid = /Android/i.test(navigator.userAgent || '');
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      if (!isAndroid || isStandalone) return;
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').classList.add('show');
+    });
+
+    document.getElementById('btnInstallYes').addEventListener('click', function () {
+      document.getElementById('installBanner').classList.remove('show');
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.finally(function () { deferredPrompt = null; });
+    });
+
+    document.getElementById('btnInstallNo').addEventListener('click', function () {
+      document.getElementById('installBanner').classList.remove('show');
+    });
+  </script>
+</body>
+</html>
