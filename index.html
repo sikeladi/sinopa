@@ -72,7 +72,7 @@
     <div class="ib-card">
       <div class="ib-logo"><img src="https://drive.google.com/thumbnail?id=18Q7vtFZS51rDGTmin_aDsha3_vt55fo0&sz=w400" alt="SINOPA" /></div>
       <div class="ib-title">Install Aplikasi SINOPA?</div>
-      <div class="ib-desc">Tambahkan ikon <strong>SINOPA</strong> ke layar utama HP Android Anda agar bisa dibuka langsung tanpa mencari link lagi.</div>
+      <div class="ib-desc">Tambahkan ikon <strong>SINOPA</strong> ke layar perangkat Anda agar bisa dibuka langsung tanpa mencari link lagi.</div>
       <div class="ib-actions">
         <button id="btnInstallNo" class="ib-btn ib-btn-no" type="button">Nanti</button>
         <button id="btnInstallYes" class="ib-btn ib-btn-yes" type="button">Ya, Install</button>
@@ -92,7 +92,7 @@
     var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
     window.addEventListener('beforeinstallprompt', function (e) {
-      if (!isAndroid || isStandalone) return;
+      if (isStandalone) return;
       e.preventDefault();
       deferredPrompt = e;
       document.getElementById('installBanner').classList.add('show');
